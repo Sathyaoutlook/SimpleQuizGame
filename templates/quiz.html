@@ -1,0 +1,29 @@
+{% extends "base_quiz.html" %}
+
+{% block title %}Question {{ question_number }}{% endblock %}
+
+{% block content %}
+<div class="card quiz-card">
+    {% if question.image %}
+        <img src="{{ url_for('static', filename='images/' + question.image) }}" class="card-img-top quiz-image" alt="Quiz Image">
+    {% endif %}
+    <div class="card-body p-4">
+        <p class="text-muted mb-2">Question {{ question_number }} of {{ total_questions }}</p>
+        <h3 class="card-title mb-4">{{ question.question }}</h3>
+        
+        <form method="POST" action="{{ url_for('quiz') }}">
+            <div class="list-group mb-4">
+                {% for choice in question.choices %}
+                    <label class="list-group-item list-group-item-action d-flex align-items-center">
+                        <input class="form-check-input me-3" type="radio" name="answer" value="{{ choice }}" id="choice-{{ loop.index }}" required>
+                        <label class="form-check-label" for="choice-{{ loop.index }}">
+                            {{ choice }}
+                        </label>
+                    </label>
+                {% endfor %}
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg w-100">Submit Answer</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

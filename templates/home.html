@@ -1,0 +1,13 @@
+{% extends "base_quiz.html" %}
+
+{% block title %}Welcome{% endblock %}
+
+{% block content %}
+<div class="jumbotron text-center bg-light p-5 rounded shadow-sm">
+    <h1 class="display-4">Welcome to the Simple Quiz Game!</h1>
+    <p class="lead">Test your knowledge with our fun and challenging questions.</p>
+    <hr class="my-4">
+    <p>Click the button below to start your quiz.</p>
+    <a class="btn btn-primary btn-lg" href="{{ url_for('start_quiz') }}" role="button">Start Quiz</a>
+</div>
+{% endblock %}
